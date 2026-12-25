@@ -102,7 +102,105 @@
                 </div>
                 <p class="table-note">Select a rover row to view its sensor readings and telemetry history.</p>
             </section>
+            <section id="dashboard" class="section-heading">
+                <div>
+                    <h2>Fleet Overview</h2>
+                    <p>Monitor all campus rover activities.</p>
+                </div>
+                <span class="live-tag">● LIVE MONITORING</span>
+            </section>
+
+            <section class="panel" id="fleet">
+                <div class="panel-title">
+                    <div>
+                    <h2>Fleet Management</h2>
+                    <p>Campus rover information</p>
+                    </div>
+                    <!-- Search by rover ID or zone -->
+                    <input type="search" id="rover-search"
+                    placeholder="Search rover or zone...">
+                </div>
+                <div class="table-container">
+                    <table>
+                        <thead><tr>
+                        <th>Rover ID</th>
+                        <th>Zone</th>
+                        <th>Status</th>
+                        <th>Battery</th>
+                        <th>Temperature</th>
+                        <th>Sonar Distance</th>
+                        <th>Speed</th>
+                        </tr></thead>
+                        <tbody id="fleet-body"></tbody>
+                    </table>
+                </div>
+                <p class="table-note">Select a rover row to view its sensor readings and telemetry history.</p>
+            </section>
             
+            <section class="dashboard-grid">
+                <article class="panel" id="telemetry">
+                    <div class="panel-title">
+                        <div>
+                            <h2>Rover Telemetry</h2>
+                            <p>Live sensor readings</p>
+                        </div>
+                        <span class="live-tag">● LIVE</span>
+                    </div>
+                    <div class="metric-heading">
+                        <h3>Selected Rover</h3>
+                        <span id="selected-rover-label">R-01</span>
+                    </div>
+                    <div class="sensor-grid">
+                        <div class="sensor-card">
+                            <span>Battery</span>
+                            <strong id="battery-value">92%</strong>
+                        </div>
+                        <div class="sensor-card">
+                            <span>Temperature</span>
+                            <strong id="temperature-value">32°C</strong>
+                        </div>
+                        <div class="sensor-card">
+                            <span>Sonar Distance</span>
+                            <strong id="sonar-value">120 cm</strong>
+                        </div>
+                        <div class="sensor-card">
+                            <span>Speed</span>
+                            <strong id="speed-value">1.2 m/s</strong>
+                        </div>
+                    </div>
+
+                    <div class="metric-heading">
+                        <h3>Telemetry History</h3>
+                        <select id="metric-select">
+                            <option value="battery">Battery</option>
+                            <option value="temperature">Temperature</option>
+                            <option value="sonar">Sonar Distance</option>
+                            <option value="speed">Speed</option>
+                        </select>
+                    </div>
+                    <canvas id="telemetry-chart"></canvas>
+                    <div class="metric-note">
+                        Sensor values are simulated and update automatically.
+                    </div>
+                </article>
+            </section>
+
+            <article class="panel" id="zones">
+            <div class="panel-title">
+                <div>
+                    <h2>Campus Zones</h2>
+                    <p>Rover operating locations</p>
+                </div>
+            </div>
+            <div class="zone-grid">
+                <div class="zone-card">📚 Library</div>
+                <div class="zone-card">🏢 Admin Block</div>
+                <div class="zone-card">🔬 R&D Block</div>
+                <div class="zone-card">🏠 Hostel Gate</div>
+                <div class="zone-card">🍽 Food Court</div>
+                <div class="zone-card">🏟 Sports Arena</div>
+            </div>
+        </article>
         </main>
 
     </body>
